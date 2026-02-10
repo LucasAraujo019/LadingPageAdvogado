@@ -1,0 +1,159 @@
+/* Variáveis e Reset */
+:root {
+    --primary-gold: #D4AF37;
+    --dark-bg: #000000;
+    --darker-bg: #0f0f0f;
+    --text-white: #ffffff;
+    --text-gold: #D4AF37;
+    --text-gray: #b8b8b8;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--darker-bg);
+    color: var(--text-white);
+    overflow-x: hidden;
+}
+
+.container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+/* Header */
+header {
+    position: fixed; top: 0; width: 100%;
+    background: rgba(15, 15, 15, 0.95);
+    backdrop-filter: blur(10px);
+    z-index: 1000; padding: 20px 0;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+}
+
+.header-content { display: flex; justify-content: space-between; align-items: center; }
+
+.logo {
+    display: flex; align-items: center; gap: 12px;
+    font-family: 'Cinzel', serif; font-weight: 700; font-size: 24px;
+    color: var(--text-gold); text-decoration: none;
+}
+
+.logo svg { width: 32px; height: 32px; fill: var(--text-gold); }
+
+nav { display: flex; gap: 40px; align-items: center; }
+nav a { color: var(--text-white); text-decoration: none; font-size: 14px; font-weight: 500; transition: color 0.3s; }
+nav a:hover { color: var(--text-gold); }
+
+/* Menu Mobile (Hamburguer) Style */
+.menu-toggle { display: none; cursor: pointer; flex-direction: column; gap: 5px; }
+.menu-toggle .bar { width: 25px; height: 3px; background-color: var(--text-gold); transition: 0.3s; }
+
+/* Botoes Originais */
+.cta-button {
+    background: var(--primary-gold);
+    color: var(--darker-bg);
+    padding: 12px 28px;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.3s;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.cta-button:hover {
+    background: #f0c857;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+}
+
+/* Hero Original */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 8rem 5% 4rem;
+    position: relative;
+    background-image: 
+        linear-gradient(to right, var(--darker-bg) 20%, rgba(15, 15, 15, 0.7) 40%, transparent 70%),
+        linear-gradient(to top, var(--darker-bg) 5%, transparent 30%),
+        url('https://i.pinimg.com/736x/10/72/84/10728403a58baa46a855c8c99b5b1db7.jpg');            
+    background-position: right 60%;
+    background-repeat: no-repeat;
+    /* background-size: cover; */
+}
+
+.hero-content h1 { font-family: 'Cinzel', serif; font-size: 52px; line-height: 1.2; margin-bottom: 20px; }
+.hero-content h1 span { color: var(--text-gold); }
+.hero-content p { font-size: 16px; color: var(--text-gray); margin-bottom: 35px; max-width: 600px; }
+
+/* Serviços Original */
+.services { padding: 100px 0; }
+.section-title { text-align: center; margin-bottom: 60px; }
+.section-title h2 { font-family: 'Cinzel', serif; font-size: 42px; margin-bottom: 15px; }
+.section-title h2 span { color: var(--text-gold); }
+
+.services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+.service-card { background: var(--dark-bg); padding: 40px 30px; border-radius: 8px; border: 1px solid rgba(212, 175, 55, 0.1); }
+.service-icon svg { width: 28px; height: 28px; fill: var(--text-gold); margin-bottom: 20px; }
+.service-card h3 { font-family: 'Cinzel', serif; font-size: 20px; margin-bottom: 15px; }
+.service-card h3 span { color: var(--text-gold); }
+.service-card ul { list-style: none; }
+.service-card li { font-size: 13px; color: var(--text-gray); padding: 5px 0; }
+.service-card li::before { content: '▸ '; color: var(--text-gold); }
+
+.centered-action { text-align: center; margin-top: 30px; }
+
+/* Por que Escolher Original */
+.why-choose { padding: 100px 0; background: var(--dark-bg); }
+.reasons-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; }
+.reason-card { text-align: center; }
+.reason-icon { width: 80px; height: 80px; background: rgba(212, 175, 55, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; }
+.reason-icon svg { width: 40px; height: 40px; fill: var(--text-gold); }
+
+/* Commitment Original */
+.commitment {
+    min-height: 80vh; display: flex; align-items: center; padding: 100px 0; position: relative;
+    background-image: linear-gradient(to right, #0f0f0f 30%, rgba(15, 15, 15, 0.8) 60%, transparent 100%), url('https://i.pinimg.com/736x/e3/17/c6/e317c65978505a8264081f1de92a6fd2.jpg');
+    background-position: right center; background-size: cover;
+}
+.commitment-content { max-width: 600px; }
+.commitment-content h2 { font-family: 'Cinzel', serif; font-size: 38px; margin-bottom: 25px; }
+.commitment-content h2 span { color: var(--text-gold); }
+
+/* Depoimentos Original */
+.testimonials { padding: 100px 0; }
+.testimonials-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; }
+.testimonial-card { background: var(--dark-bg); padding: 30px; border-radius: 8px; border: 1px solid rgba(212, 175, 55, 0.1); }
+.testimonial-avatar { width: 50px; height: 50px; background: rgba(212, 175, 55, 0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--text-gold); margin-bottom: 10px; }
+.stars { color: var(--text-gold); margin-bottom: 10px; }
+
+/* Final CTA */
+.final-cta { padding: 100px 0; text-align: center; }
+.final-cta h2 { font-family: 'Cinzel', serif; font-size: 42px; margin-bottom: 20px; }
+.final-cta h2 span { color: var(--text-gold); }
+
+/* Footer */
+footer { padding: 60px 0 30px; background: var(--dark-bg); border-top: 1px solid rgba(212, 175, 55, 0.1); }
+.footer-content { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 60px; }
+.footer-section a { color: var(--text-gold); text-decoration: none; }
+.footer-bottom { text-align: center; margin-top: 40px; border-top: 1px solid rgba(212, 175, 55, 0.1); padding-top: 20px; font-size: 13px; }
+
+/* RESPONSIVO E HAMBURGUER */
+@media (max-width: 968px) {
+    .menu-toggle { display: flex; }
+    
+    nav {
+        position: fixed; top: 80px; right: -100%;
+        width: 100%; height: calc(100vh - 80px);
+        background: var(--darker-bg);
+        flex-direction: column; gap: 20px; padding: 40px;
+        transition: 0.4s; z-index: 999;
+    }
+
+    nav.active { right: 0; }
+
+    .hero-content h1 { font-size: 36px; }
+    .services-grid, .reasons-grid, .testimonials-grid, .footer-content { grid-template-columns: 1fr; }
+    .reasons-grid { grid-template-columns: repeat(2, 1fr); }
+}
